@@ -61,13 +61,13 @@
     z-index: 9999;
   }
 
-  /* ── PARTICLE CANVAS ── */
+  /* ── PARTICLE CANVAS (fixed, covers every section) ── */
   #particle-canvas {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
+    width: 100vw;
+    height: 100vh;
     pointer-events: none;
     z-index: 0;
   }
@@ -273,8 +273,9 @@
     overflow: hidden;
   }
 
+  /* cursor glow: fixed so it follows the pointer on every section */
   .hero-glow {
-    position: absolute;
+    position: fixed;
     width: 480px;
     height: 480px;
     left: 0; top: 0;
@@ -666,6 +667,17 @@
     padding: 5px;
     flex-shrink: 0;
     margin-top: 1px;
+  }
+
+  .exp-logo-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    border: 1px solid rgba(0,255,136,0.25);
   }
 
   .exp-role {
@@ -1269,6 +1281,9 @@
 </head>
 <body>
 
+<!-- ── SITE-WIDE BACKGROUND: stars + cursor glow ── -->
+<canvas id="particle-canvas"></canvas>
+<div class="hero-glow" id="hero-glow"></div>
 
 <!-- ── SIDEBAR ── -->
 <aside id="sidebar">
@@ -1332,11 +1347,9 @@
 
 <!-- ── MAIN ── -->
 <main id="main">
-<canvas id="particle-canvas"></canvas>
 
   <!-- HERO -->
   <section id="hero">
-    <div class="hero-glow" id="hero-glow"></div>
     <div class="hero-grid">
       <div class="hero-terminal">
         <div class="terminal-window">
@@ -1344,7 +1357,7 @@
             <div class="dot dot-red"></div>
             <div class="dot dot-yellow"></div>
             <div class="dot dot-green"></div>
-            <span class="tw-title">welcome.sh — executing</span>
+            <span class="tw-title">welcome.sh · executing</span>
           </div>
           <div class="tw-body">
             <div class="typewriter-output" id="hero-output"></div>
@@ -1369,7 +1382,7 @@
           </div>
           <div class="hero-pills">
             <span class="pill">Python</span><span class="pill">PyTorch</span><span class="pill">AWS</span>
-            <span class="pill">Kafka · Spark</span><span class="pill">RAG / LLMs</span><span class="pill">React · Node</span>
+            <span class="pill">Kafka · Spark</span><span class="pill">RAG / LLMs</span><span class="pill">vLLM · K8s</span><span class="pill">React · Node</span>
           </div>
           <div class="hero-links">
             <a href="https://github.com/ana-lan" class="hlink" target="_blank">↗ github</a>
@@ -1397,6 +1410,35 @@
     <div class="card">
       <div class="card-bar">
         <div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div>
+        <span class="card-bar-title">saayam_volunteer.log</span>
+        <span class="card-bar-tag tag-green">GenAI / Full-Stack / Volunteer</span>
+      </div>
+      <div class="card-body">
+        <div class="exp-header">
+          <div class="exp-title-group">
+            <img src="assets/saayam logo.png" class="exp-logo" alt="">
+            <div>
+              <div class="exp-role">Full-Stack Developer, Generative AI Team</div>
+              <div class="exp-company">Saayam For All (Non-Profit) · Remote</div>
+            </div>
+          </div>
+          <div class="exp-date">Oct 2026 → Present</div>
+        </div>
+        <div class="exp-stack">
+          <span class="stack-tag">Python</span><span class="stack-tag">GenAI</span><span class="stack-tag">AWS EKS</span>
+          <span class="stack-tag">Kafka / MSK</span><span class="stack-tag">Lambda</span><span class="stack-tag">API Gateway</span>
+          <span class="stack-tag">PostgreSQL</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Building <strong>Python microservices</strong> for the Generative AI and Data Analytics modules of Saayam's web and mobile platform, deployed on <strong>AWS EKS</strong> with Kafka (MSK).</li>
+          <li>Working across Lambda, API Gateway, Cognito, CloudWatch and PostgreSQL/Aurora.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-bar">
+        <div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div>
         <span class="card-bar-title">teaching_assistant.log</span>
         <span class="card-bar-tag tag-cyan">Data Structures / Algorithms</span>
       </div>
@@ -1416,7 +1458,8 @@
           <span class="stack-tag">Data Structures</span><span class="stack-tag">Algorithms</span>
         </div>
         <ul class="exp-bullets">
-          <li>Mentored <strong>100+ students</strong> through code reviews in Java, Python and C++, coaching test-case design for trees, graphs, and dynamic programming.</li>
+          <li>Mentored <strong>100+ students</strong> through code reviews in Java, Python and C++ on trees, graphs and dynamic programming.</li>
+          <li>Built shared <strong>automated test suites</strong> and CMake builds so all three languages were graded identically.</li>
           <li>Redesigned grading rubrics for <strong>3 courses</strong>, standardizing evaluation of OOP principles and time complexity analysis.</li>
         </ul>
       </div>
@@ -1433,7 +1476,7 @@
           <div class="exp-title-group">
             <img src="assets/drdo.avif" class="exp-logo" alt="">
             <div>
-              <div class="exp-role">Data & Machine Learning Intern</div>
+              <div class="exp-role">Machine Learning Intern</div>
               <div class="exp-company">Defence Research & Development Organisation (DRDO), India</div>
             </div>
           </div>
@@ -1441,14 +1484,14 @@
         </div>
         <div class="exp-stack">
           <span class="stack-tag">C++</span><span class="stack-tag">Python</span><span class="stack-tag">ROS</span>
-          <span class="stack-tag">TensorFlow</span><span class="stack-tag">PyTorch</span><span class="stack-tag">OpenCV</span>
+          <span class="stack-tag">PyTorch</span><span class="stack-tag">OpenCV</span>
           <span class="stack-tag">Sensor Fusion</span><span class="stack-tag">LiDAR</span>
         </div>
         <ul class="exp-bullets">
-          <li>Built end-to-end ML inference pipeline for multimodal <strong>LiDAR-camera perception</strong> on KITTI — <strong>sub-80ms</strong> latency per frame, <strong>40% faster</strong> experiment turnaround across 15+ runs.</li>
-          <li>Engineered LiDAR-camera calibration module using ICP and OpenCV, reducing reprojection errors by <strong>35%</strong>.</li>
-          <li>Enhanced object detection accuracy by <strong>25%</strong> on KITTI; GLENet-VR outperformed baseline LiDAR approaches by <strong>15%</strong>.</li>
-          <li>Automated data validation and regression pipelines, achieving <strong>50% reduction</strong> in evaluation loss on the benchmark.</li>
+          <li>Built <strong>ROS nodes</strong> in C++ and Python for an autonomous ground vehicle's 2D/3D LiDAR, GPS/IMU and camera sensor suite, feeding real-time multi-sensor data into the perception and navigation stack.</li>
+          <li>Built an early-fusion <strong>LiDAR-camera perception</strong> pipeline running GLENet-VR at <strong>sub-80ms</strong> per frame; automated preprocessing, training and evaluation, cutting experiment turnaround <strong>40%</strong> across 15+ runs.</li>
+          <li>Engineered a LiDAR-camera calibration module (ICP + OpenCV) that replaced marker-based calibration, cutting reprojection error <strong>35%</strong>.</li>
+          <li>Added validation checks (schema, row-count, drop-rate alarm) that removed misaligned frames causing phantom detections; fine-tuning on fused data raised KITTI AP <strong>25%</strong>, halved validation loss and beat the vehicle's LiDAR-only system by <strong>15%</strong>.</li>
         </ul>
       </div>
     </div>
@@ -1471,13 +1514,14 @@
           <div class="exp-date">Jul 2022 → Jun 2023</div>
         </div>
         <div class="exp-stack">
-          <span class="stack-tag">CNN</span><span class="stack-tag">SVM</span><span class="stack-tag">TensorFlow</span>
-          <span class="stack-tag">Scikit-Learn</span><span class="stack-tag">Flutter</span><span class="stack-tag">IoT</span><span class="stack-tag">REST API</span>
+          <span class="stack-tag">CNN</span><span class="stack-tag">SVM</span><span class="stack-tag">TensorFlow Lite</span>
+          <span class="stack-tag">Scikit-Learn</span><span class="stack-tag">MQTT</span><span class="stack-tag">Raspberry Pi</span><span class="stack-tag">Flutter</span><span class="stack-tag">REST API</span>
         </div>
         <ul class="exp-bullets">
-          <li>Built real-time CV pipeline for infant emotion detection on custom <strong>5000+ sample</strong> dataset — <strong>99.06% train</strong>, <strong>86.09% test</strong> accuracy with CNN + SVM.</li>
-          <li>Deployed model on IoT device with REST API backend consumed by a <strong>Flutter mobile app</strong> controlling 10+ features in real-time.</li>
-          <li>Published an <strong>Indian Patent</strong> and industry collaboration with Capgemini for the IoT comfort system design.</li>
+          <li>Built a real-time CV pipeline for infant emotion detection on a custom <strong>5,000+ image</strong> dataset; a CNN + SVM hybrid hit <strong>86.09%</strong> test accuracy.</li>
+          <li>Cut Raspberry Pi inference from ~1s to <strong>sub-200ms</strong> per frame by profiling each stage and parallelizing capture and inference via MQTT.</li>
+          <li>Co-designed the system architecture and model-to-API contract behind a <strong>Flutter mobile app</strong> controlling 10+ features in real time.</li>
+          <li>Secured an <strong>Indian Patent application</strong> and an industry collaboration with Capgemini for the IoT comfort system design.</li>
         </ul>
       </div>
     </div>
@@ -1500,7 +1544,7 @@
       <div class="card-bar">
         <div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div>
         <span class="card-bar-title">downshift.py</span>
-        <span class="card-bar-tag tag-green">★ new — LLM cost optimization / dev tools</span>
+        <span class="card-bar-tag tag-green">★ new · LLM cost optimization / dev tools</span>
       </div>
       <div class="card-body">
         <div class="flagship-header">
@@ -1510,12 +1554,13 @@
         <div class="proj-desc-lg">Cut LLM costs per PR. Downshift finds every LLM call in a Python repo, tests cheaper models against evals written for each call site, recommends the safe downgrades, and shows the projected cost impact of every pull request.</div>
         <ul class="exp-bullets">
           <li>Built an <strong>AST scanner</strong> that finds OpenAI and Anthropic call sites and resolves models through constants, imports, env vars and parameter defaults; paired it with an <strong>IBM Bob</strong> auditor for runtime-only models and shared helpers.</li>
-          <li>Runs per-call-site evals on the baseline and cheaper candidates and recommends the cheapest model that holds the quality bar; on the demo app, <strong>3 of 8</strong> call sites downgraded for an <strong>18%</strong> projected cost cut with no drop in pass rate.</li>
-          <li>Shipped as a <strong>PyPI package</strong> and a <strong>GitHub Action</strong> that posts the projected monthly cost change on every PR; case studies on mem0 and OrchestrAI surfaced <strong>4.5–7.6×</strong> more spend than static analysis alone.</li>
+          <li>Runs per-call-site evals (<strong>181 cases</strong>; exact-match, JSON and LLM-judge grading) on the baseline and cheaper candidates; on the demo app, <strong>3 of 8</strong> call sites downgraded from Qwen2.5-7B to 3B/1.5B for an <strong>18%</strong> projected cost cut with no drop in pass rate.</li>
+          <li>Found a self-graded 7B judge scored <strong>100%</strong> where an independent 120B judge scored <strong>14%</strong>.</li>
+          <li>Shipped as a <strong>PyPI package</strong> and a <strong>GitHub Action</strong> that posts the projected monthly cost change on every PR (612 tests, ruff, mypy, CI); case studies on mem0 and OrchestrAI surfaced <strong>4.5–7.6×</strong> more spend than static analysis alone.</li>
         </ul>
         <div class="proj-stack">
           <span class="proj-tag">Python</span><span class="proj-tag">AST</span><span class="proj-tag">LLM Evals</span>
-          <span class="proj-tag">IBM Bob</span><span class="proj-tag">GitHub Actions</span><span class="proj-tag">Next.js</span>
+          <span class="proj-tag">IBM Bob</span><span class="proj-tag">Ollama</span><span class="proj-tag">GitHub Actions</span><span class="proj-tag">Next.js</span>
         </div>
       </div>
     </div>
@@ -1524,17 +1569,17 @@
       <div class="card-bar">
         <div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div>
         <span class="card-bar-title">activation_lens.py</span>
-        <span class="card-bar-tag tag-cyan">★ flagship — mech interp / AI safety</span>
+        <span class="card-bar-tag tag-cyan">★ flagship · mech interp / AI safety</span>
       </div>
       <div class="card-body">
         <div class="flagship-header">
           <div class="proj-name-lg">ActivationLens <a href="https://github.com/ana-lan/activation-lens" class="proj-link" target="_blank">↗ github </a><a href="https://activation-lens.vercel.app/" class="proj-link" target="_blank">↗ app</a></div>
           <div class="proj-date">Jul 2026</div>
         </div>
-        <div class="proj-desc-lg">Mechanistic interpretability & inference-safety research on GPT-2-small — training sparse autoencoders from scratch, building a live harmful-content safety monitor, and optimizing it to run in production.</div>
+        <div class="proj-desc-lg">Mechanistic interpretability & inference-safety research on GPT-2-small: training sparse autoencoders from scratch, building a live harmful-content safety monitor, and optimizing it to run in production.</div>
         <ul class="exp-bullets">
           <li>Trained a <strong>sparse autoencoder</strong> (768→8,192 features) on GPT-2-small's layer-6 residual stream via TransformerLens; diagnosed 52–82% dead-feature collapse and resolved it to <strong>0.77%</strong> via decoder normalization and periodic resampling.</li>
-          <li>Built a 100-feature regularized probe on SAE activations for harmful-content detection (<strong>0.796 AUROC</strong>), converted into a live per-token safety monitor achieving <strong>0.758 AUROC</strong> and <strong>91.6% recall</strong>.</li>
+          <li>Built a 100-feature regularized probe on SAE activations for harmful-content detection (<strong>0.796 AUROC</strong>, 0.801 AUPRC on an untouched holdout), converted into a live per-token safety monitor achieving <strong>0.758 AUROC</strong> and <strong>91.6% recall</strong>.</li>
           <li>Designed an optimized one-pass monitoring kernel, cutting live-monitor overhead from <strong>4.12% to 0.66%</strong> vs. naive full-SAE inference.</li>
         </ul>
         <div class="proj-stack">
@@ -1557,9 +1602,9 @@
         </div>
         <div class="proj-desc-lg">A RAG system for document Q&A, self-hosted with vLLM on Google Kubernetes Engine and benchmarked for throughput, latency, and quantization.</div>
         <ul class="exp-bullets">
-          <li>Built a RAG pipeline (LangChain, ChromaDB, sentence-transformers) with PDF upload and source-cited answers; RAGAS evals across 4 chunking strategies showed fixed-1024 lifted context precision <strong>59%</strong> and recall <strong>3.6×</strong> over 256-token chunks.</li>
-          <li>Self-hosted Qwen2.5-7B with <strong>vLLM</strong> on an NVIDIA L4: continuous batching scaled throughput <strong>17×</strong> (17 to 298 tok/s), prefix caching cut p95 time-to-first-token <strong>67%</strong>, and FP8 added <strong>49%</strong> throughput with no accuracy loss.</li>
-          <li>Deployed on <strong>GKE</strong> with separate CPU and GPU node pools, a LoadBalancer and HPA autoscaling; one OpenAI-compatible client switches between Groq and vLLM through env vars.</li>
+          <li>Built a RAG pipeline (LangChain, ChromaDB, sentence-transformers) with PDF upload and source-cited answers; RAGAS evals across 4 chunking strategies showed fixed-1024 lifted context precision <strong>59%</strong> and recall <strong>3.6×</strong> over 256-character chunks.</li>
+          <li>Self-hosted Qwen2.5-7B with <strong>vLLM</strong> on an NVIDIA L4: continuous batching scaled throughput <strong>17×</strong> (17 to 298 tok/s), prefix caching cut p95 time-to-first-token <strong>67%</strong>, and FP8 added <strong>49%</strong> throughput and cut p95 latency <strong>38%</strong> with no accuracy loss.</li>
+          <li>Deployed on <strong>GKE</strong> with separate CPU and GPU node pools, a LoadBalancer and HPA autoscaling; one 782 MB Docker image with an OpenAI-compatible client switches between Groq and vLLM through env vars, and caching the embedding model cut retrieval p50 from 1.04s to 9ms.</li>
         </ul>
         <div class="proj-stack">
           <span class="proj-tag">vLLM</span><span class="proj-tag">LangChain</span><span class="proj-tag">ChromaDB</span>
@@ -1574,11 +1619,11 @@
         <div class="proj-accent"></div>
         <div class="proj-body">
           <div class="proj-name">RAG Eval Sidekick <a href="https://github.com/ana-lan/openai-build-week" class="proj-link" target="_blank">↗ github</a></div>
-          <div class="proj-date">OpenAI Build Week</div>
-          <div class="proj-desc">A full-stack tool built during OpenAI's Build Week to help developers evaluate and debug their RAG pipelines — a Python backend paired with a dedicated frontend for running evals against sample datasets and inspecting retrieval quality.</div>
+          <div class="proj-date">Jul 2026 · OpenAI Build Week</div>
+          <div class="proj-desc">Grades any RAG pipeline on faithfulness, answer relevance and context precision with GPT-5.6 as the judge, diagnoses failures in plain English, and auto-tunes chunk size and top-k. Caught and fixed a rubric bug that scored fabricated stats like harmless omissions.</div>
           <div class="proj-stack">
-            <span class="proj-tag">Python</span><span class="proj-tag">RAG</span><span class="proj-tag">LLM Evals</span>
-            <span class="proj-tag">Full-Stack</span>
+            <span class="proj-tag">Python</span><span class="proj-tag">GPT-5.6</span><span class="proj-tag">Codex</span><span class="proj-tag">RAG</span>
+            <span class="proj-tag">LLM Evals</span><span class="proj-tag">Docker</span>
           </div>
         </div>
       </div>
@@ -1587,11 +1632,11 @@
         <div class="proj-accent"></div>
         <div class="proj-body">
           <div class="proj-name">Crypto Streaming Pipeline <a href="https://github.com/ana-lan/real-time-crypto-data-pipeline" class="proj-link" target="_blank">↗ github</a></div>
-          <div class="proj-date">May 2025 – Jun 2025</div>
-          <div class="proj-desc">Real-time pipeline ingesting CoinGecko at 5s intervals. 10K+ records/hour via Kafka + Spark Structured Streaming. 40% latency cut on Athena queries.</div>
+          <div class="proj-date">May 2026 – Jun 2026</div>
+          <div class="proj-desc">Streaming pipeline on EC2 ingesting CoinGecko data for 9 coins at 10s intervals; ran 72 hours straight, landing ~468K records via Kafka + Spark Structured Streaming. Hive-style partitioning cut Athena bytes scanned 88.9%; feeds a Redshift star schema and QuickSight.</div>
           <div class="proj-stack">
             <span class="proj-tag">Kafka</span><span class="proj-tag">Spark</span><span class="proj-tag">Airflow</span>
-            <span class="proj-tag">AWS Glue</span><span class="proj-tag">Athena</span><span class="proj-tag">S3</span>
+            <span class="proj-tag">AWS Glue</span><span class="proj-tag">Athena</span><span class="proj-tag">Redshift</span><span class="proj-tag">S3</span>
           </div>
         </div>
       </div>
@@ -1601,10 +1646,10 @@
         <div class="proj-body">
           <div class="proj-name">Invasive Plant Detection <a href="https://github.com/ana-lan/invasive-plant-species-detection" class="proj-link" target="_blank">↗ github</a></div>
           <div class="proj-date">Jan 2025 – May 2025</div>
-          <div class="proj-desc">Transfer-learned industrial defect CNN to invasive species detection — 91.9% accuracy, 2.3× latency reduction via ONNX export (148ms → 64ms on CPU).</div>
+          <div class="proj-desc">PyTorch CNN on Sobel texture maps of aerial images, tuned over 27 Optuna trials: 85.2% test accuracy, 0.887 F1. ONNX Runtime cut CPU latency 2.66× (46.4ms → 17.4ms) and p95 5.1×.</div>
           <div class="proj-stack">
             <span class="proj-tag">PyTorch</span><span class="proj-tag">CNN</span><span class="proj-tag">Optuna</span>
-            <span class="proj-tag">ONNX</span><span class="proj-tag">CAM</span>
+            <span class="proj-tag">ONNX Runtime</span><span class="proj-tag">OpenCV</span>
           </div>
         </div>
       </div>
@@ -1626,8 +1671,8 @@
         <div class="proj-accent"></div>
         <div class="proj-body">
           <div class="proj-name">YouTube ETL Pipeline <a href="https://github.com/ana-lan" class="proj-link" target="_blank">↗ github</a></div>
-          <div class="proj-date">Jun 2024 – Aug 2024</div>
-          <div class="proj-desc">Serverless ETL on 50K+ YouTube records. Lambda-triggered Glue transforms. 80% less manual prep, 40% query latency cut, QuickSight dashboards.</div>
+          <div class="proj-date">Jun 2025 – Aug 2025</div>
+          <div class="proj-desc">Serverless ETL on 50K+ YouTube trending records. Glue crawlers and Lambda transforms into an S3 data lake. 80% less manual prep, 99%+ daily run success, QuickSight dashboards.</div>
           <div class="proj-stack">
             <span class="proj-tag">AWS Glue</span><span class="proj-tag">Lambda</span><span class="proj-tag">Athena</span>
             <span class="proj-tag">S3</span><span class="proj-tag">QuickSight</span>
@@ -1684,6 +1729,9 @@
           <div class="skill-row"><img class="skill-icon" src="assets/sklearn.png" alt=""><span>Scikit-Learn</span></div>
           <div class="skill-row"><img class="skill-icon" src="https://cdn.simpleicons.org/huggingface/FFD21E" alt=""><span>Hugging Face</span></div>
           <div class="skill-row"><img class="skill-icon" src="assets/langchain.svg" alt=""><span>LangChain / RAG</span></div>
+          <div class="skill-row"><span class="skill-icon skill-icon-generic">◆</span><span>vLLM / LLM Serving</span></div>
+          <div class="skill-row"><span class="skill-icon skill-icon-generic">◆</span><span>LLM Evals / RAGAS</span></div>
+          <div class="skill-row"><span class="skill-icon skill-icon-generic">◆</span><span>TransformerLens / SAEs</span></div>
           <div class="skill-row"><span class="skill-icon skill-icon-generic">◆</span><span>ONNX Runtime</span></div>
         </div>
       </div>
@@ -1703,12 +1751,14 @@
       <div class="skill-category">
         <div class="skill-cat-name">Cloud / DevOps</div>
         <div class="skill-list">
-          <div class="skill-row"><img class="skill-icon" src="assets/aws.png" alt=""><span>AWS (S3, Athena, Redshift)</span></div>
+          <div class="skill-row"><img class="skill-icon" src="assets/aws.png" alt=""><span>AWS (S3, Athena, Redshift, EKS)</span></div>
           <div class="skill-row"><img class="skill-icon" src="assets/aws quicksight.png" alt=""><span>AWS QuickSight</span></div>
+          <div class="skill-row"><img class="skill-icon" src="https://cdn.simpleicons.org/googlecloud/4285F4" alt=""><span>GCP (GKE)</span></div>
           <div class="skill-row"><img class="skill-icon" src="https://cdn.simpleicons.org/docker/2496ED" alt=""><span>Docker</span></div>
+          <div class="skill-row"><img class="skill-icon" src="https://cdn.simpleicons.org/kubernetes/326CE5" alt=""><span>Kubernetes</span></div>
           <div class="skill-row"><img class="skill-icon" src="assets/github.png" alt=""><span>Git / GitHub</span></div>
           <div class="skill-row"><img class="skill-icon" src="assets/linux.png" alt=""><span>Linux / ROS</span></div>
-          <div class="skill-row"><img class="skill-icon" src="https://cdn.simpleicons.org/githubactions/2088FF" alt=""><span>CI/CD</span></div>
+          <div class="skill-row"><img class="skill-icon" src="https://cdn.simpleicons.org/githubactions/2088FF" alt=""><span>CI/CD (GitHub Actions)</span></div>
         </div>
       </div>
 
@@ -1716,6 +1766,7 @@
         <div class="skill-cat-name">Databases</div>
         <div class="skill-list">
           <div class="skill-row"><img class="skill-icon" src="assets/mysql.svg" alt=""><span>MySQL</span></div>
+          <div class="skill-row"><img class="skill-icon" src="https://cdn.simpleicons.org/postgresql/4169E1" alt=""><span>PostgreSQL</span></div>
           <div class="skill-row"><img class="skill-icon" src="assets/mongodb.svg" alt=""><span>MongoDB</span></div>
           <div class="skill-row"><img class="skill-icon" src="https://cdn.simpleicons.org/redis/FF4438" alt=""><span>Redis</span></div>
           <div class="skill-row"><img class="skill-icon" src="assets/aws.png" alt=""><span>Amazon Redshift</span></div>
@@ -1727,7 +1778,9 @@
         <div class="skill-cat-name">Backend / Frontend</div>
         <div class="skill-list">
           <div class="skill-row"><img class="skill-icon" src="https://cdn.simpleicons.org/nodedotjs/339933" alt=""><span>Node.js / Express</span></div>
+          <div class="skill-row"><img class="skill-icon" src="https://cdn.simpleicons.org/fastapi/009688" alt=""><span>FastAPI</span></div>
           <div class="skill-row"><img class="skill-icon" src="https://cdn.simpleicons.org/react/61DAFB" alt=""><span>React</span></div>
+          <div class="skill-row"><img class="skill-icon" src="https://cdn.simpleicons.org/nextdotjs/e8f0fe" alt=""><span>Next.js</span></div>
           <div class="skill-row"><span class="skill-icon skill-icon-generic">▤</span><span>REST APIs / JWT</span></div>
           <div class="skill-row"><img class="skill-icon" src="assets/streamlit.png" alt=""><span>Streamlit</span></div>
           <div class="skill-row"><img class="skill-icon" src="https://cdn.simpleicons.org/flutter/02569B" alt=""><span>Flutter</span></div>
@@ -1831,7 +1884,7 @@
       <div class="ach-item">
         <div class="ach-icon">◆</div>
         <div>
-          <div class="ach-title">Indian Patent — IoT Smart Cradle System</div>
+          <div class="ach-title">Indian Patent Application: IoT Smart Cradle System</div>
           <div class="ach-sub">Secured during ML internship at MIT WPU × Capgemini, 2023</div>
         </div>
       </div>
@@ -1845,7 +1898,7 @@
       <div class="ach-item">
         <div class="ach-icon">◆</div>
         <div>
-          <div class="ach-title">Machine Learning Specialization — DeepLearning.AI</div>
+          <div class="ach-title">Machine Learning Specialization, DeepLearning.AI</div>
           <div class="ach-sub">Coursera &nbsp;·&nbsp; <a href="https://coursera.org/share/b7e60ac6b5009960e50a18be9e80595e" target="_blank" class="ach-link">View certificate ↗</a></div>
         </div>
       </div>
@@ -1904,7 +1957,7 @@
             <span style="color:var(--green)">$</span> ./send.sh
           </button>
           <div id="form-feedback" style="font-size:11px;color:var(--green);display:none;">
-            ✓ message queued — will reply soon
+            ✓ message queued, will reply soon
           </div>
         </div>
       </div>
@@ -1952,7 +2005,7 @@
   <div class="snake-window">
     <div class="snake-bar">
       <div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div>
-      <span style="font-size:11px;color:var(--muted);margin-left:6px;">snake.exe — score: <span id="snake-score">0</span></span>
+      <span style="font-size:11px;color:var(--muted);margin-left:6px;">snake.exe · score: <span id="snake-score">0</span></span>
       <button onclick="closeSnake()" style="margin-left:auto;background:none;border:none;color:var(--muted);font-family:var(--font);font-size:12px;cursor:pointer;">✕ exit</button>
     </div>
     <canvas id="snake-canvas" width="360" height="360"></canvas>
@@ -1967,30 +2020,29 @@
     <div class="toast-title">$ sudo hire-me</div>
     <div class="toast-body">
       Permission granted ✓<br><br>
-      Excellent taste. Anagha ships ML pipelines, data systems, and backend services that actually work in prod — with metrics to prove it. Drop a message below or just email directly.<br><br>
+      Excellent taste. Anagha ships ML pipelines, data systems, and backend services that actually work in prod, with metrics to prove it. Drop a message below or just email directly.<br><br>
       <span style="color:var(--green)">→</span> anagha12.langhe@gmail.com
     </div>
   </div>
 </div>
 
 <script>
-// ── PARTICLES ──
+// ── PARTICLES (site-wide, fixed to viewport) ──
 const canvas = document.getElementById('particle-canvas');
 const ctx = canvas.getContext('2d');
 let particles = [];
 
 function resizeCanvas() {
-  const main = document.getElementById('main');
-  canvas.width = main.offsetWidth;
-  canvas.height = main.scrollHeight || window.innerHeight;
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
 }
 resizeCanvas();
 window.addEventListener('resize', resizeCanvas);
 
-for (let i = 0; i < 80; i++) {
+for (let i = 0; i < 90; i++) {
   particles.push({
-    x: Math.random() * (document.getElementById('main').offsetWidth || 800),
-    y: Math.random() * window.innerHeight,
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
     r: Math.random() * 1.2 + 0.2,
     dx: (Math.random() - 0.5) * 0.15,
     dy: (Math.random() - 0.5) * 0.15,
@@ -2026,7 +2078,9 @@ const heroLines = [
   { text: '' },
   { text: '$ ./intro.sh', class: 'tw-prompt' },
   { text: 'MS in Computer Science from UT Dallas, graduated May 2026.', class: 'tw-cmd' },
-  { text: 'I\'ve built perception pipelines for autonomous vehicles at DRDO, a patented smart-cradle IoT product, and lately, LLM tools like Downshift and ActivationLens.', class: 'tw-cmd' },  { text: '' },
+  { text: 'I\'ve built perception pipelines for autonomous vehicles at DRDO, a patented smart-cradle IoT product, and lately, LLM tools like Downshift and ActivationLens.', class: 'tw-cmd' },
+  { text: 'Right now I\'m building GenAI microservices with the Saayam For All non-profit.', class: 'tw-cmd' },
+  { text: '' },
   { text: '# currently looking for full-time Data / ML / Software roles', class: 'tw-comment' },
 ];
 
@@ -2084,17 +2138,15 @@ document.querySelectorAll('.skill-icon').forEach(img => {
   }, { once: true });
 });
 
-// ── HERO CURSOR GLOW ──
+// ── CURSOR GLOW (site-wide) ──
 const heroGlow = document.getElementById('hero-glow');
-const heroSectionEl = document.getElementById('hero');
-if (heroGlow && heroSectionEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  heroSectionEl.addEventListener('mousemove', (e) => {
-    const r = heroSectionEl.getBoundingClientRect();
-    heroGlow.style.left = (e.clientX - r.left) + 'px';
-    heroGlow.style.top = (e.clientY - r.top) + 'px';
+if (heroGlow && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.addEventListener('mousemove', (e) => {
+    heroGlow.style.left = e.clientX + 'px';
+    heroGlow.style.top = e.clientY + 'px';
     heroGlow.style.opacity = '1';
   });
-  heroSectionEl.addEventListener('mouseleave', () => { heroGlow.style.opacity = '0'; });
+  document.documentElement.addEventListener('mouseleave', () => { heroGlow.style.opacity = '0'; });
 }
 
 // ── ACTIVE NAV ON SCROLL ──
@@ -2223,7 +2275,7 @@ document.addEventListener('keydown', e => {
 const hackLines = [
   { t: 0,    text: 'Initializing breach...', color: '#00ff88' },
   { t: 400,  text: 'Scanning target: recruiter@company.com', color: '#8899aa' },
-  { t: 900,  text: '[██████████] 100% — firewall bypassed', color: '#00d4ff' },
+  { t: 900,  text: '[██████████] 100%: firewall bypassed', color: '#00d4ff' },
   { t: 1400, text: '', color: '' },
   { t: 1500, text: '> ACCESSING: candidate_database.sql', color: '#ffcc00' },
   { t: 2000, text: '> SELECT * FROM engineers WHERE skill_level = "elite"', color: '#8899aa' },
@@ -2232,7 +2284,7 @@ const hackLines = [
   { t: 3000, text: '   GPA: 3.55 | ML + Data Eng + SWE | Patents: 1', color: '#8899aa' },
   { t: 3400, text: '   status: ACTIVELY SEEKING OPPORTUNITIES', color: '#00d4ff' },
   { t: 3800, text: '', color: '' },
-  { t: 4000, text: '[ACCESS GRANTED] — recommend for interview immediately', color: '#00ff88' },
+  { t: 4000, text: '[ACCESS GRANTED] recommend for interview immediately', color: '#00ff88' },
   { t: 4500, text: '// hire before the competition does', color: '#4a6080' },
 ];
 
@@ -2414,7 +2466,7 @@ function submitForm() {
   const e = document.getElementById('form-email').value;
   const m = document.getElementById('form-msg').value;
   if (!n || !e || !m) {
-    showToastMsg('error', 'all fields required — name, email, message');
+    showToastMsg('error', 'all fields required: name, email, message');
     return;
   }
   document.getElementById('form-feedback').style.display = 'block';
