@@ -1544,7 +1544,7 @@
       <div class="card-bar">
         <div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div>
         <span class="card-bar-title">downshift.py</span>
-        <span class="card-bar-tag tag-green">★ new · LLM cost optimization / dev tools</span>
+        <span class="card-bar-tag tag-green">★ LLM cost optimization / dev tools</span>
       </div>
       <div class="card-body">
         <div class="flagship-header">
@@ -1598,17 +1598,42 @@
       <div class="card-body">
         <div class="flagship-header">
           <div class="proj-name-lg">DocumentSync AI <a href="https://github.com/ana-lan/DocumentSyncAI-RAG-based-QA-for-Documents" class="proj-link" target="_blank">↗ github</a></div>
-          <div class="proj-date">Jul 2026 – Oct 2026</div>
+          <div class="proj-date">Jul 2026 – Nov 2026</div>
         </div>
         <div class="proj-desc-lg">A RAG system for document Q&A, self-hosted with vLLM on Google Kubernetes Engine and benchmarked for throughput, latency, and quantization.</div>
         <ul class="exp-bullets">
-          <li>Built a RAG pipeline (LangChain, ChromaDB, sentence-transformers) with PDF upload and source-cited answers; RAGAS evals across 4 chunking strategies showed fixed-1024 lifted context precision <strong>59%</strong> and recall <strong>3.6×</strong> over 256-character chunks.</li>
-          <li>Self-hosted Qwen2.5-7B with <strong>vLLM</strong> on an NVIDIA L4: continuous batching scaled throughput <strong>17×</strong> (17 to 298 tok/s), prefix caching cut p95 time-to-first-token <strong>67%</strong>, and FP8 added <strong>49%</strong> throughput and cut p95 latency <strong>38%</strong> with no accuracy loss.</li>
-          <li>Deployed on <strong>GKE</strong> with separate CPU and GPU node pools, a LoadBalancer and HPA autoscaling; one 782 MB Docker image with an OpenAI-compatible client switches between Groq and vLLM through env vars, and caching the embedding model cut retrieval p50 from 1.04s to 9ms.</li>
+          <li>Built a RAG pipeline (LangChain, ChromaDB, sentence-transformers) with PDF upload and source-cited answers; RAGAS evals across 4 chunking strategies picked fixed-1024 (context precision <strong>+59%</strong>, recall <strong>3.6×</strong> over 256-character chunks), and fixing PDF extraction raised retrieval hit@5 from <strong>0.80 to 0.95</strong>.</li>
+          <li>Self-hosted Qwen2.5-7B with <strong>vLLM</strong> on an NVIDIA L4: continuous batching scaled throughput <strong>17×</strong> (17 to 298 tok/s), and FP8 served <strong>8 users</strong> within a 2s p95 TTFT at <strong>59%</strong> higher throughput than bf16, with no measurable accuracy loss on a 120-question paired eval (71 vs 72/120).</li>
+          <li>Profiled decode at <strong>98%</strong> of the L4's memory bandwidth; reordering prompts for prefix caching doubled cache hits (12% to 26%) and cut TTFT 8% on follow-up questions.</li>
+          <li>Deployed on <strong>GKE</strong> with separate CPU and GPU node pools, a LoadBalancer and HPA autoscaling; one 782 MB Docker image switches between Groq and vLLM through env vars, and caching the embedding model cut retrieval p50 from 1.04s to 9ms.</li>
         </ul>
         <div class="proj-stack">
           <span class="proj-tag">vLLM</span><span class="proj-tag">LangChain</span><span class="proj-tag">ChromaDB</span>
           <span class="proj-tag">RAGAS</span><span class="proj-tag">Docker</span><span class="proj-tag">Kubernetes</span><span class="proj-tag">GKE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flagship-project">
+      <div class="card-bar">
+        <div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div>
+        <span class="card-bar-title">ignit_iq.py</span>
+        <span class="card-bar-tag tag-green">★ new · AI agents / full-stack</span>
+      </div>
+      <div class="card-body">
+        <div class="flagship-header">
+          <div class="proj-name-lg">IgnitIQ <a href="https://github.com/ana-lan/ignit-iq" class="proj-link" target="_blank">↗ github </a><a href="https://ignit-iq.vercel.app/" class="proj-link" target="_blank">↗ app</a></div>
+          <div class="proj-date">Nov 2026</div>
+        </div>
+        <div class="proj-desc-lg">Ask questions about NASA's ISS fire experiments in plain English. IgnitIQ runs an agent over real combustion data and only returns answers whose numbers check out against the data.</div>
+        <ul class="exp-bullets">
+          <li>Built a full-stack app over <strong>1,999 test rows</strong> from <strong>18 ISS combustion experiments</strong>: a FastAPI agent with 4 tools streamed over <strong>SSE</strong>, a Next.js frontend on Vercel and a Docker API on Render.</li>
+          <li>Locked the agent's SQL tool to <strong>read-only single SELECTs</strong> with row caps and timeouts over DuckDB.</li>
+          <li>Checked every number in an answer against tool results; a 15-question live eval went from <strong>7/15 to 15/15</strong> passing.</li>
+        </ul>
+        <div class="proj-stack">
+          <span class="proj-tag">Python</span><span class="proj-tag">FastAPI</span><span class="proj-tag">DuckDB</span>
+          <span class="proj-tag">SSE</span><span class="proj-tag">Next.js</span><span class="proj-tag">Docker</span><span class="proj-tag">Vercel</span><span class="proj-tag">Render</span>
         </div>
       </div>
     </div>
