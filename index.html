@@ -1382,7 +1382,7 @@
           </div>
           <div class="hero-pills">
             <span class="pill">Python</span><span class="pill">PyTorch</span><span class="pill">AWS</span>
-            <span class="pill">Kafka · Spark</span><span class="pill">RAG / LLMs</span><span class="pill">vLLM · K8s</span><span class="pill">React · Node</span>
+            <span class="pill">Kafka · Spark</span><span class="pill">RAG / LLMs</span><span class="pill">vLLM · KV Cache</span><span class="pill">React · Node</span>
           </div>
           <div class="hero-links">
             <a href="https://github.com/ana-lan" class="hlink" target="_blank">↗ github</a>
@@ -1543,6 +1543,31 @@
     <div class="flagship-project">
       <div class="card-bar">
         <div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div>
+        <span class="card-bar-title">marginkv.py</span>
+        <span class="card-bar-tag tag-cyan">★ latest · KV cache / LLM inference</span>
+      </div>
+      <div class="card-body">
+        <div class="flagship-header">
+          <div class="proj-name-lg">MarginKV <a href="https://github.com/ana-lan/marginkv" class="proj-link" target="_blank">↗ github </a><a href="https://marginkv.vercel.app" class="proj-link" target="_blank">↗ app </a><a href="https://huggingface.co/ana-lan/marginkv-qwen3-reranker-0.6b-docfirst" class="proj-link" target="_blank">↗ model</a></div>
+          <div class="proj-date">Nov 2026</div>
+        </div>
+        <div class="proj-desc-lg">Storage-efficient KV cache reuse for LLM rerankers. A reranker re-reads the same documents for every query, so MarginKV makes it read each document once, stores that KV cache compressed, and reuses it across queries.</div>
+        <ul class="exp-bullets">
+          <li>Restructured <strong>Qwen3-Reranker-0.6B</strong> to read the document first so its KV cache is query-independent. This ordering dropped to near-random nDCG@10 without fine-tuning; <strong>LoRA</strong> on MS MARCO recovered it to within <strong>0.005</strong> of the original on BEIR SciFact. Weights released on Hugging Face.</li>
+          <li>Benchmarked FP8, INT8, INT4 and query-independent token pruning of the stored KV against pre-registered equivalence margins: KIVI-style INT4 cut storage <strong>3.2×</strong> with <strong>≤0.001</strong> nDCG@10 change, and INT4 plus 75% pruning reached <strong>4.2×</strong> within 0.003.</li>
+          <li>Served it on <strong>vLLM</strong> with prefix caching over the real BEIR query stream: 46 to 62% of documents repeat, but eviction and 64-token blocks cap reuse at 17 to 29%. FP8 KV doubled cache capacity and raised reuse <strong>1.3 to 1.4×</strong>, and a block-level cache simulator matched every measured hit rate.</li>
+          <li>Measured loading from disk vs recomputing on an <strong>RTX 4090</strong>. Every compressed format loads faster than recomputing the KV; uncompressed BF16 is slower. Total GPU spend: <strong>$8.18</strong>.</li>
+        </ul>
+        <div class="proj-stack">
+          <span class="proj-tag">PyTorch</span><span class="proj-tag">Qwen3</span><span class="proj-tag">LoRA</span>
+          <span class="proj-tag">KV Cache Quantization</span><span class="proj-tag">vLLM</span><span class="proj-tag">Hugging Face</span><span class="proj-tag">Next.js</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flagship-project">
+      <div class="card-bar">
+        <div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div>
         <span class="card-bar-title">downshift.py</span>
         <span class="card-bar-tag tag-green">★ LLM cost optimization / dev tools</span>
       </div>
@@ -1618,7 +1643,7 @@
       <div class="card-bar">
         <div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div>
         <span class="card-bar-title">ignit_iq.py</span>
-        <span class="card-bar-tag tag-green">★ new · AI agents / full-stack</span>
+        <span class="card-bar-tag tag-green">★ AI agents / full-stack</span>
       </div>
       <div class="card-body">
         <div class="flagship-header">
@@ -1755,6 +1780,7 @@
           <div class="skill-row"><img class="skill-icon" src="https://cdn.simpleicons.org/huggingface/FFD21E" alt=""><span>Hugging Face</span></div>
           <div class="skill-row"><img class="skill-icon" src="assets/langchain.svg" alt=""><span>LangChain / RAG</span></div>
           <div class="skill-row"><span class="skill-icon skill-icon-generic">◆</span><span>vLLM / LLM Serving</span></div>
+          <div class="skill-row"><span class="skill-icon skill-icon-generic">◆</span><span>KV Cache / Quantization / LoRA</span></div>
           <div class="skill-row"><span class="skill-icon skill-icon-generic">◆</span><span>LLM Evals / RAGAS</span></div>
           <div class="skill-row"><span class="skill-icon skill-icon-generic">◆</span><span>TransformerLens / SAEs</span></div>
           <div class="skill-row"><span class="skill-icon skill-icon-generic">◆</span><span>ONNX Runtime</span></div>
@@ -2103,7 +2129,7 @@ const heroLines = [
   { text: '' },
   { text: '$ ./intro.sh', class: 'tw-prompt' },
   { text: 'MS in Computer Science from UT Dallas, graduated May 2026.', class: 'tw-cmd' },
-  { text: 'I\'ve built perception pipelines for autonomous vehicles at DRDO, a patented smart-cradle IoT product, and lately, LLM tools like Downshift and ActivationLens.', class: 'tw-cmd' },
+  { text: 'I\'ve built perception pipelines for autonomous vehicles at DRDO, a patented smart-cradle IoT product, and lately, LLM inference work like MarginKV (compressed, reusable KV caches) and tools like Downshift and ActivationLens.', class: 'tw-cmd' },
   { text: 'Right now I\'m building GenAI microservices with the Saayam For All non-profit.', class: 'tw-cmd' },
   { text: '' },
   { text: '# currently looking for full-time Data / ML / Software roles', class: 'tw-comment' },
