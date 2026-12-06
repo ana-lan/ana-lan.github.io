@@ -336,7 +336,7 @@ export const skills: { group: string; items: Skill[] }[] = [
 export const education = [
   {
     city: 'Pune', degree: 'B.Tech, Computer Science & Engineering', school: 'MIT World Peace University',
-    when: 'May 2024', gpa: '9.27/10', logo: asset('mitwpu.webp'),
+    when: 'May 2024', gpa: '9.27/10', logo: asset('mitwpu.jpeg'),
     courses: 'Data Structures · Computer Networks · DBMS · Operating Systems · Distributed Computing · AI · ML',
   },
   {
