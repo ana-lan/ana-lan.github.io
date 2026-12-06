@@ -1,0 +1,166 @@
+---
+import { areas } from '../data/site';
+const groups = Object.entries(areas).map(([id, a]) => ({ id, ...a }));
+---
+<section class="hero" aria-label="Intro" data-hero>
+  <canvas data-hero-canvas aria-hidden="true"></canvas>
+  <p class="sr-only">Anagha Langhe</p>
+  {groups.map((g, i) => (
+    <button type="button" class="hero-label mono" data-cluster={i} style={`--c:${g.color}`} hidden>{g.name}</button>
+  ))}
+</section>
+
+<style>
+  .hero { position: relative; height: min(560px, 70vh); min-height: 380px; margin-top: 4px; touch-action: pan-y; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-label {
+    position: absolute; transform: translate(-50%, 0); background: none; border: 0; padding: 10px 12px; cursor: default;
+    color: var(--c); font-size: 13px; white-space: nowrap; transition: color .3s, opacity .6s; opacity: 1;
+  }
+  .hero-label.dim { color: #5a6070; }
+  .hero-label[hidden] { display: block; opacity: 0; pointer-events: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+
+<script>
+  import { areas } from '../data/site';
+
+  const root = document.querySelector<HTMLElement>('[data-hero]')!;
+  const canvas = root.querySelector<HTMLCanvasElement>('[data-hero-canvas]')!;
+  const labels = [...root.querySelectorAll<HTMLButtonElement>('[data-cluster]')];
+  const ctx = canvas.getContext('2d')!;
+  const colors = Object.values(areas).map((a) => a.color);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  type Particle = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; c: number; r: number; seed: number; rr: number };
+  let W = 0, H = 0, dpr = 1;
+  let parts: Particle[] = [];
+  let phase: 'name' | 'clusters' = reduce ? 'clusters' : 'name';
+  let active: number | null = null;
+  const mouse = { x: -9999, y: -9999 };
+  let namePts: { x: number; y: number }[] = [];
+
+  // Where the four groups sit, as fractions of the hero box.
+  const centers = () => W < 640
+    ? [[0.28, 0.3], [0.72, 0.3], [0.28, 0.72], [0.72, 0.72]]
+    : [[0.16, 0.42], [0.39, 0.56], [0.62, 0.38], [0.85, 0.54]];
+
+  function sampleName(): { x: number; y: number }[] {
+    const off = document.createElement('canvas');
+    const ow = Math.min(W, 1100), oh = Math.min(H, 320);
+    off.width = ow; off.height = oh;
+    const g = off.getContext('2d')!;
+    const size = Math.min(ow / 3.6, oh * 0.8);
+    g.font = `700 ${size}px 'Inter Variable', Inter, sans-serif`;
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
+    g.fillText('anagha', ow / 2, oh / 2);
+    const data = g.getImageData(0, 0, ow, oh).data;
+    const pts: { x: number; y: number }[] = [];
+    const step = Math.max(3, Math.round(size / 40));
+    for (let y = 0; y < oh; y += step) for (let x = 0; x < ow; x += step) {
+      if (data[(y * ow + x) * 4 + 3] > 128) pts.push({ x: x + (W - ow) / 2, y: y + (H - oh) / 2 });
+    }
+    return pts;
+  }
+
+  function clusterTarget(p: Particle, tight: boolean) {
+    const [cx, cy] = centers()[p.c];
+    const ang = p.seed * Math.PI * 2, rad = p.rr;
+    const rx = Math.min(W * (W < 640 ? 0.16 : 0.085), 110) * (tight ? 0.6 : 1);
+    const ry = Math.min(H * 0.17, 95) * (tight ? 0.6 : 1);
+    p.tx = cx * W + Math.cos(ang) * rad * rx;
+    p.ty = cy * H - 30 + Math.sin(ang) * rad * ry;
+  }
+
+  function setTargets() {
+    parts.forEach((p, i) => {
+      if (phase === 'name' && namePts.length) {
+        const t = namePts[Math.floor((i * namePts.length) / parts.length)]; p.tx = t.x; p.ty = t.y;
+      } else clusterTarget(p, active === p.c);
+    });
+    const cs = centers();
+    labels.forEach((l, i) => {
+      l.style.left = `${cs[i][0] * W}px`;
+      l.style.top = `${cs[i][1] * H - 30 + Math.min(H * 0.17, 95) + 6}px`;
+      l.hidden = phase !== 'clusters';
+      l.classList.toggle('dim', active !== null && active !== i);
+    });
+  }
+
+  function build() {
+    const r = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    namePts = sampleName();
+    const n = Math.min(900, Math.max(320, Math.round((W * H) / 900)));
+    if (parts.length !== n) {
+      parts = Array.from({ length: n }, (_, i) => ({
+        x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, tx: 0, ty: 0,
+        c: i % 4, r: 1 + Math.random() * 1.2, seed: Math.random(), rr: Math.sqrt(Math.random()),
+      }));
+    }
+    setTargets();
+    if (reduce) parts.forEach((p) => { p.x = p.tx; p.y = p.ty; });
+  }
+
+  let visible = true;
+  function frame(t: number) {
+    if (visible) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      for (const p of parts) {
+        if (!reduce) {
+          let ax = (p.tx - p.x) * 0.012, ay = (p.ty - p.y) * 0.012;
+          const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+          if (d2 < 8100) { const f = (1 - d2 / 8100) * 1.6; const d = Math.sqrt(d2) || 1; ax += (dx / d) * f; ay += (dy / d) * f; }
+          p.vx = (p.vx + ax) * 0.88; p.vy = (p.vy + ay) * 0.88;
+          p.x += p.vx; p.y += p.vy;
+        }
+        const wob = reduce ? 0 : Math.sin(t * 0.001 + p.seed * 40) * 0.6;
+        const named = phase === 'name';
+        ctx.globalAlpha = named ? 0.9 : active === null || active === p.c ? 0.9 : 0.15;
+        ctx.fillStyle = named ? '#eef0f5' : colors[p.c];
+        ctx.beginPath(); ctx.arc(p.x + wob, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // Loop: name -> groups -> name ... and pause while the pointer is over the hero.
+  const HOLD = { name: 3200, clusters: 5200 };
+  let hovering = false;
+  let phaseSince = performance.now();
+  function tick() {
+    if (!hovering && !reduce && performance.now() - phaseSince > HOLD[phase]) {
+      phase = phase === 'name' ? 'clusters' : 'name';
+      active = null;
+      phaseSince = performance.now();
+      setTargets();
+    }
+  }
+  setInterval(tick, 200);
+
+  root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
+  root.addEventListener('pointermove', (e) => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  root.addEventListener('pointerleave', () => {
+    mouse.x = mouse.y = -9999;
+    hovering = false;
+    phaseSince = performance.now();
+    if (active !== null) { active = null; setTargets(); }
+  });
+  labels.forEach((l, i) => {
+    const on = () => { active = i; setTargets(); };
+    l.addEventListener('mouseenter', on); l.addEventListener('focus', on); l.addEventListener('click', on);
+  });
+  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(root);
+  let rt = 0;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(build, 150); });
+
+  document.fonts.load("700 100px 'Inter Variable'").finally(() => {
+    build();
+    phaseSince = performance.now();
+    requestAnimationFrame(frame);
+  });
+</script>

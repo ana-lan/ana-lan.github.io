@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { certifications } from '../data/site';
+---
+<Base title="Certifications · Anagha Langhe">
+  <a class="back mono" href="/">← back to portfolio</a>
+  <section class="head">
+    <h1 class="serif">Certifications</h1>
+    <p>Courses I've completed alongside my degrees and projects. Click a card to view the credential.</p>
+  </section>
+  <section class="grid">
+    {certifications.map((c) => (
+      <a class="card cert" href={c.url} target="_blank" rel="noopener">
+        {c.image
+          ? <img src={c.image} alt={`${c.title} certificate`} loading="lazy" />
+          : <span class="ph serif" aria-hidden="true">{c.issuer.split(' · ')[0]}</span>}
+        <span class="body">
+          <span class="issuer">{c.issuer}</span>
+          <span class="title serif">{c.title}</span>
+          <span class="go">view credential ↗</span>
+        </span>
+      </a>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .back { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--muted); padding: 8px 0; }
+  .back:hover { color: var(--text); }
+  .head { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-size: clamp(48px, 7vw, 72px); line-height: 1; }
+  .head p { margin: 14px 0 0; color: var(--text-2); }
+  .grid { padding: 40px 0 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .cert { overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
+  .cert:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+  .cert img, .ph { width: 100%; height: 180px; object-fit: cover; }
+  .ph { display: flex; align-items: center; justify-content: center; background: var(--surface-2); color: var(--muted); font-size: 26px; }
+  .body { padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .issuer { font-size: 13px; color: var(--muted); }
+  .title { font-size: 24px; line-height: 1.15; }
+  .go { font-size: 13px; color: var(--ml); }
+</style>

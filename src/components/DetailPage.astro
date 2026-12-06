@@ -1,0 +1,144 @@
+---
+// Shared layout for project and experience pages.
+// Order: header, stat tiles, live embed (Vercel app first, else GitHub README), then the write-up.
+import Base from '../layouts/Base.astro';
+import type { PatternKind } from '../lib/patterns';
+import type { Detail } from '../data/details';
+
+interface Link { label: string; url: string }
+type Embed = { kind: 'app'; url: string } | { kind: 'readme'; html: string; url: string };
+interface Props {
+  title: string; kicker: string; summary: string; color: string; pattern: PatternKind;
+  logo?: string; links?: Link[]; stack: string[]; bullets: string[];
+  detail?: Detail; embed?: Embed;
+  prev?: { name: string; href: string }; next?: { name: string; href: string };
+}
+const { title, kicker, summary, color, pattern, logo, links = [], stack, bullets, detail, embed, prev, next } = Astro.props;
+const host = embed ? new URL(embed.url).host + new URL(embed.url).pathname.replace(/\/$/, '') : '';
+---
+<Base title={`${title} · Anagha Langhe`} description={summary}>
+  <a class="back mono" href="/">← back to portfolio</a>
+  <header class="head">
+    <div class="head-text">
+      <span class="kicker mono" style={`color:${color}`}>{kicker}</span>
+      <h1 class="serif">
+        {logo && <img class="logo-chip" src={logo} alt="" />}
+        {title}
+      </h1>
+      <p class="summary">{summary}</p>
+      {links.length > 0 && (
+        <div class="links">
+          {links.map((l, i) => (
+            <a class:list={['pill', { 'pill-solid': i === 0 }]} href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>
+          ))}
+        </div>
+      )}
+    </div>
+    <div class="card head-art">
+      <canvas data-points data-id="page" data-count="240" data-pattern={pattern} data-color={color} aria-hidden="true"></canvas>
+    </div>
+  </header>
+
+  {detail && detail.stats.length > 0 && (
+    <section class="stats" aria-label="Key numbers">
+      {detail.stats.map((s) => (
+        <div class="card stat">
+          <span class="stat-value mono" style={`color:${color}`}>{s.value}</span>
+          <span class="stat-label">{s.label}</span>
+        </div>
+      ))}
+    </section>
+  )}
+
+  {embed && (
+    <section class="embed" aria-label={embed.kind === 'app' ? 'Live app' : 'README'}>
+      <div class="card browser">
+        <div class="bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="addr mono">{embed.kind === 'readme' ? `${host} · README` : host}</span>
+          <a class="pop mono" href={embed.url} target="_blank" rel="noopener">{embed.kind === 'app' ? 'open in new tab ↗' : 'view on GitHub ↗'}</a>
+        </div>
+        {embed.kind === 'app' ? (
+          <iframe src={embed.url} title={`${title} live app`} loading="lazy" referrerpolicy="no-referrer"></iframe>
+        ) : (
+          <article class="readme" set:html={embed.html} />
+        )}
+      </div>
+    </section>
+  )}
+
+  {detail ? detail.sections.map((s) => (
+    <section class="section">
+      <h2 class="section-label">{s.heading}</h2>
+      <div class="section-body prose">
+        {s.text?.map((t) => <p>{t}</p>)}
+        {s.list && <ul>{s.list.map((li) => <li>{li}</li>)}</ul>}
+      </div>
+    </section>
+  )) : (
+    <section class="section">
+      <h2 class="section-label">What I did</h2>
+      <div class="section-body prose"><ul>{bullets.map((b) => <li>{b}</li>)}</ul></div>
+    </section>
+  )}
+
+  <section class="section">
+    <h2 class="section-label">Stack</h2>
+    <div class="section-body stack">{stack.map((s) => <span class="tag">{s}</span>)}</div>
+  </section>
+
+  <nav class="pager mono" aria-label="More">
+    {prev ? <a class="pill" href={prev.href}>← {prev.name}</a> : <span></span>}
+    {next && <a class="pill" href={next.href}>{next.name} →</a>}
+  </nav>
+</Base>
+
+<style>
+  .back { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--muted); padding: 8px 0; }
+  .back:hover { color: var(--text); }
+  .head { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center; padding: 40px 0 48px; }
+  .head-text { flex: 3 1 460px; display: flex; flex-direction: column; gap: 18px; }
+  .kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  h1 { margin: 0; font-size: clamp(40px, 6vw, 72px); line-height: 1; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  h1 .logo-chip { width: 56px; height: 56px; padding: 7px; border-radius: 12px; }
+  .summary { margin: 0; font-size: 18px; line-height: 1.6; color: var(--text-2); max-width: 640px; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .head-art { flex: 2 1 340px; padding: 14px; }
+  .head-art canvas { width: 100%; height: 280px; display: block; background: var(--bg); border-radius: 8px; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; padding-bottom: 48px; }
+  .stat { padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .stat-value { font-size: 30px; font-weight: 600; line-height: 1.1; }
+  .stat-label { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+
+  .embed { padding-bottom: 56px; border-bottom: 1px solid var(--line); }
+  .browser { overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--line-strong); }
+  .addr { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--muted); background: var(--bg); border-radius: 6px; padding: 6px 10px; }
+  .pop { font-size: 12px; color: var(--text-2); white-space: nowrap; }
+  .pop:hover { color: var(--text); }
+  iframe { display: block; width: 100%; height: min(760px, 80vh); border: 0; background: #fff; }
+
+  .readme { max-height: 640px; overflow: auto; padding: 28px 32px; font-size: 15px; line-height: 1.65; color: var(--text-2); }
+  .readme :global(h1), .readme :global(h2), .readme :global(h3) { color: var(--text); line-height: 1.25; margin: 1.4em 0 .5em; }
+  .readme :global(h1) { font-size: 28px; margin-top: 0; }
+  .readme :global(h2) { font-size: 21px; }
+  .readme :global(h3) { font-size: 17px; }
+  .readme :global(a) { color: var(--data); }
+  .readme :global(img) { max-width: 100%; height: auto; border-radius: 6px; display: inline-block; }
+  .readme :global(code) { font-family: var(--mono); font-size: 13px; background: var(--surface-2); padding: 2px 5px; border-radius: 4px; }
+  .readme :global(pre) { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px; overflow-x: auto; }
+  .readme :global(pre code) { background: none; padding: 0; }
+  .readme :global(table) { border-collapse: collapse; display: block; overflow-x: auto; font-size: 13.5px; margin: 1em 0; }
+  .readme :global(th), .readme :global(td) { border: 1px solid var(--line-strong); padding: 6px 10px; text-align: left; }
+  .readme :global(th) { color: var(--text); background: var(--surface-2); }
+
+  .prose { max-width: 780px; color: var(--text-2); font-size: 16px; line-height: 1.7; }
+  .prose p { margin: 0 0 14px; }
+  .prose ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .prose li::marker { color: var(--muted); }
+  .stack { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 40px 0 0; font-size: 13px; }
+</style>

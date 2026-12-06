@@ -1,0 +1,50 @@
+---
+import { siGmail, siGithub, siX } from 'simple-icons';
+import { profile, asset } from '../data/site';
+const socials = [
+  { label: 'Email', href: `mailto:${profile.email}`, path: siGmail.path },
+  { label: 'LinkedIn', href: profile.links.linkedin, img: asset('linkedin.png') },
+  { label: 'GitHub', href: profile.links.github, path: siGithub.path },
+  { label: 'X', href: profile.links.x, path: siX.path },
+];
+---
+<footer id="contact" class="contact">
+  <div class="left">
+    <h2 class="serif">Let's talk.</h2>
+    <button class="copy-email mono" type="button" data-copy={profile.email} data-copied-label="copied ✓">
+      {profile.email} <span class="copy-state">copy</span>
+    </button>
+  </div>
+  <div class="socials">
+    {socials.map((s) => (
+      <a href={s.href} aria-label={s.label} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+        {s.path ? (
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.path} /></svg>
+        ) : (
+          <img src={s.img} alt="" />
+        )}
+      </a>
+    ))}
+  </div>
+</footer>
+
+<style>
+  .contact { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 28px; padding: 64px 0 80px; }
+  .left { display: flex; flex-direction: column; gap: 16px; }
+  h2 { margin: 0; font-size: 48px; line-height: 1; }
+  .copy-email {
+    align-self: flex-start; display: flex; gap: 12px; align-items: center; cursor: pointer;
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: 12px 18px; font-size: 14px;
+  }
+  .copy-email:hover { border-color: var(--text-2); }
+  .copy-state { color: var(--muted); }
+  .copy-email.copied .copy-state { color: var(--sw); }
+  .socials { display: flex; gap: 10px; }
+  .socials a {
+    width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; transition: border-color .2s, transform .2s;
+  }
+  .socials a:hover { border-color: var(--text-2); transform: translateY(-2px); }
+  .socials svg { width: 20px; height: 20px; fill: var(--text); }
+  .socials img { width: 22px; height: 22px; object-fit: contain; }
+</style>

@@ -1,0 +1,27 @@
+---
+import * as icons from 'simple-icons';
+import { asset } from '../data/site';
+
+interface Props { icon?: string }
+const { icon } = Astro.props;
+
+// Brand colours that are too dark to read on the page background get the text colour instead.
+const DARK = new Set(['000000', '181717', '231F20', '005CED']);
+let si: { path: string; hex: string } | undefined;
+if (icon?.startsWith('si:')) si = (icons as unknown as Record<string, { path: string; hex: string }>)[icon.slice(3)];
+---
+<span class="icon" aria-hidden="true">
+  {si ? (
+    <svg viewBox="0 0 24 24"><path d={si.path} fill={DARK.has(si.hex.toUpperCase()) ? '#eef0f5' : `#${si.hex}`} /></svg>
+  ) : icon ? (
+    <img src={asset(icon)} alt="" loading="lazy" />
+  ) : (
+    <span class="marker"></span>
+  )}
+</span>
+
+<style>
+  .icon { width: 24px; height: 24px; border-radius: 6px; background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  svg, img { width: 16px; height: 16px; object-fit: contain; }
+  .marker { width: 6px; height: 6px; border-radius: 2px; background: var(--data); transform: rotate(45deg); }
+</style>

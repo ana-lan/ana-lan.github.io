@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Contact from '../components/Contact.astro';
+import { profile } from '../data/site';
+
+interface Props { title?: string; description?: string }
+const {
+  title = `${profile.name} · ML, Data & Software Engineer`,
+  description = 'Anagha Langhe builds ML systems, data pipelines and LLM inference tooling. MS CS, UT Dallas. Open to full-time roles.',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0a0c12" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="wrap">
+      <Header />
+      <main>
+        <slot />
+      </main>
+      <Contact />
+    </div>
+    <script src="../scripts/points.ts"></script>
+    <script src="../scripts/ui.ts"></script>
+  </body>
+</html>

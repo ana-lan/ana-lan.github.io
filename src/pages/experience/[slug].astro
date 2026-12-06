@@ -1,0 +1,25 @@
+---
+import DetailPage from '../../components/DetailPage.astro';
+import { experience, areas } from '../../data/site';
+import { experienceDetails } from '../../data/details';
+
+export function getStaticPaths() {
+  return experience.map((e, i) => ({ params: { slug: e.slug }, props: { i } }));
+}
+const { i } = Astro.props as { i: number };
+const e = experience[i];
+const prev = experience[i - 1], next = experience[i + 1];
+---
+<DetailPage
+  title={e.role}
+  kicker={`${e.org} · ${e.date}`}
+  summary={e.line}
+  color={areas[e.area].color}
+  pattern={e.pattern}
+  logo={e.logo}
+  stack={e.stack}
+  bullets={e.bullets}
+  detail={experienceDetails[e.slug]}
+  prev={prev && { name: prev.short, href: `/experience/${prev.slug}` }}
+  next={next && { name: next.short, href: `/experience/${next.slug}` }}
+/>

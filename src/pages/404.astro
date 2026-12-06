@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Not found · Anagha Langhe">
+  <section class="nf">
+    <canvas data-points data-id="404" data-pattern="limit" data-color="#9ef0a0" aria-hidden="true"></canvas>
+    <h1 class="serif">404: this request got rate-limited by reality.</h1>
+    <p>The page you're looking for doesn't exist. <a href="/">Go back home →</a></p>
+  </section>
+</Base>
+
+<style>
+  .nf { padding: 40px 0 64px; display: flex; flex-direction: column; gap: 16px; }
+  canvas { width: 100%; max-width: 520px; height: 200px; }
+  h1 { margin: 0; font-size: clamp(34px, 5vw, 52px); line-height: 1.1; }
+  p { margin: 0; color: var(--text-2); }
+  a { color: var(--sw); }
+</style>

@@ -1,0 +1,40 @@
+---
+import DetailPage from '../../components/DetailPage.astro';
+import { projects, areas } from '../../data/site';
+import { projectDetails } from '../../data/details';
+import { loadReadme } from '../../lib/readme';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { i } }));
+}
+const { i } = Astro.props as { i: number };
+const p = projects[i];
+const links = [
+  ...(p.app ? [{ label: 'live app', url: p.app }] : []),
+  ...(p.github ? [{ label: 'github', url: p.github }] : []),
+  ...(p.extra ?? []),
+];
+
+// Vercel app first, then the GitHub README, then nothing (the write-up is always there).
+let embed: { kind: 'app'; url: string } | { kind: 'readme'; html: string; url: string } | undefined;
+if (p.app) embed = { kind: 'app', url: p.app };
+else if (p.github) {
+  const html = await loadReadme(p.github);
+  if (html) embed = { kind: 'readme', html, url: p.github };
+}
+const prev = projects[i - 1], next = projects[i + 1];
+---
+<DetailPage
+  title={p.name}
+  kicker={`${areas[p.area].name} · ${p.date}`}
+  summary={p.line}
+  color={areas[p.area].color}
+  pattern={p.pattern}
+  links={links}
+  stack={p.stack}
+  bullets={p.bullets}
+  detail={projectDetails[p.slug]}
+  embed={embed}
+  prev={prev && { name: prev.name, href: `/projects/${prev.slug}` }}
+  next={next && { name: next.name, href: `/projects/${next.slug}` }}
+/>
