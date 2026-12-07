@@ -147,7 +147,7 @@ export const projects: Project[] = [
     bullets: [
       'Restructured Qwen3-Reranker-0.6B to read the document first so its KV cache is query-independent; LoRA on MS MARCO recovered nDCG@10 from 0.286 to 0.750 on BEIR SciFact. Weights released on Hugging Face.',
       'Benchmarked FP8, INT8, INT4 and token pruning of the stored KV against pre-registered equivalence margins: KIVI-style INT4 cut storage 3.2× with at most 0.001 nDCG@10 change, and adding uniform token pruning (keeping 75% of doc tokens) reached 4.2× within 0.003.',
-      'Served it on vLLM with prefix caching over the real BEIR query stream: 46 to 62% of documents repeat, but eviction and 64-token blocks cap reuse at 16 to 29%. FP8 KV doubled cache capacity and raised reuse 1.3 to 1.4×.',
+      'Served it on vLLM with prefix caching over the real BEIR query stream: 46 to 62% of documents repeat, but eviction and 64-token blocks cap reuse at 17 to 29%. FP8 KV doubled cache capacity and raised reuse 1.3 to 1.4×.',
       'Every compressed format loads from disk faster than recomputing the KV on an RTX 4090; uncompressed BF16 is slower. Total GPU spend: $8.18.',
     ],
   },
@@ -181,7 +181,7 @@ export const projects: Project[] = [
     extra: [{ label: 'pypi', url: 'https://pypi.org/project/downshift/' }],
     bullets: [
       'AST scanner that finds OpenAI and Anthropic call sites and resolves models through constants, imports, env vars and parameter defaults, paired with an IBM Bob auditor for runtime-only models.',
-      'Per-call-site evals (182 cases; exact-match, JSON and LLM-judge grading): 3 of 8 call sites downgraded from Qwen2.5-7B to 3B/1.5B for an 18% projected cost cut with no drop in pass rate.',
+      'Per-call-site evals (181 cases; exact-match, JSON and LLM-judge grading): 3 of 8 call sites downgraded from Qwen2.5-7B to 3B/1.5B for an 18% projected cost cut with no drop in pass rate.',
       'Found a self-graded 7B judge scored 100% where an independent 120B judge scored 14%.',
       'Shipped as a PyPI package and a GitHub Action that posts the projected monthly cost change on every PR (612 tests, ruff, mypy, CI).',
     ],
