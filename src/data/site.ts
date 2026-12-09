@@ -352,6 +352,20 @@ export const papers = [
   { venue: 'Journal of Electrical Systems · Vol. 20', title: 'Advancements in Text Summarization Through ML: A Comprehensive Survey', url: 'https://journal.esrgroups.org/jes/article/view/835' },
 ];
 
+export const awards = {
+  patent: {
+    kicker: 'Patent application · India',
+    title: 'IoT smart cradle system',       // ← copy from index.astro
+    note: 'From the MIT WPU × Capgemini internship', // ← copy from index.astro
+  },
+  leetcode: {
+    kicker: 'LeetCode Guardian',
+    title: 'Top 2.1% globally',             // ← copy from index.astro
+    note: '300+ problems solved across arrays, trees, graphs and dynamic programming',
+    url: 'https://leetcode.com/u/a_lan/',
+  },
+};
+
 export const certifications = [
   {
     title: 'Machine Learning Specialization', issuer: 'DeepLearning.AI · Coursera',

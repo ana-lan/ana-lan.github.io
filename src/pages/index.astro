@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import SkillIcon from '../components/SkillIcon.astro';
-import { profile, areas, experience, projects, skills, education, papers } from '../data/site';
+import { profile, areas, experience, projects, skills, education, papers, awards } from '../data/site';
 
 const firstExp = experience[0];
 const firstProj = projects[0];
@@ -132,14 +132,14 @@ const cite = (p: (typeof papers)[number]) => `${p.title}. ${p.venue.replace(' ·
         </div>
       ))}
       <div class="card award">
-        <span class="kicker mono" style="color:var(--ml)">Patent application · India</span>
-        <span class="award-title serif">IoT smart cradle system</span>
-        <span class="muted small">From the MIT WPU × Capgemini internship</span>
+        <span class="kicker mono" style="color:var(--ml)">{awards.patent.kicker}</span>
+        <span class="award-title serif">{awards.patent.title}</span>
+        <span class="muted small">{awards.patent.note}</span>
       </div>
-      <a class="card award" href={profile.links.leetcode} target="_blank" rel="noopener">
-        <span class="kicker mono" style="color:var(--sw)">LeetCode Guardian</span>
-        <span class="award-title serif">Top 2.1% globally</span>
-        <span class="muted small">profile ↗</span>
+      <a class="card award" href={awards.leetcode.url} target="_blank" rel="noopener">
+        <span class="kicker mono" style="color:var(--sw)">{awards.leetcode.kicker}</span>
+        <span class="award-title serif">{awards.leetcode.title}</span>
+        <span class="muted small">{awards.leetcode.note} ↗</span>
       </a>
       <a class="award award-link" href="/certifications">
         <span class="award-title serif">Certifications</span>
