@@ -10,6 +10,7 @@ const fallback = resumes.find((r) => r.default) ?? resumes[0];
     <a href="/#skills">Skills</a>
     <a href="/#education">Education</a>
     <a href="/certifications">Certifications</a>
+    <button class="pill" type="button" data-ask-open>Ask my AI</button>
     <div class="resume">
       <button class="pill" type="button" aria-haspopup="true" aria-expanded="false" data-resume-toggle>Resume ↓</button>
       <div class="resume-menu card" role="menu" hidden data-resume-menu>
@@ -39,7 +40,7 @@ const fallback = resumes.find((r) => r.default) ?? resumes[0];
   .resume-menu a { padding: 10px; border-radius: 8px; font-size: 14px; }
   .resume-menu a:hover, .resume-menu a:focus-visible { background: var(--surface-2); }
   .resume-skip { color: var(--muted); font-size: 13px !important; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px !important; margin-top: 4px; }
-  @media (max-width: 640px) {
+  @media (max-width: 900px) {
     nav > a { display: none; }
   }
 </style>

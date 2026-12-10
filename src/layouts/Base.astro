@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Contact from '../components/Contact.astro';
 import { profile } from '../data/site';
+import AskAI from '../components/AskAI.astro';
 
 interface Props { title?: string; description?: string }
 const {
@@ -34,8 +35,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         <slot />
       </main>
       <Contact />
+      <AskAI />
     </div>
     <script src="../scripts/points.ts"></script>
     <script src="../scripts/ui.ts"></script>
+    <script src="../scripts/ask.ts"></script>
   </body>
 </html>

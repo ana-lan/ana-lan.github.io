@@ -1,0 +1,86 @@
+---
+import { profile } from '../data/site';
+const suggestions = [
+  'What did she build at DRDO?',
+  'Which projects used vLLM?',
+  'What has she built with LLMs?',
+  'Is she open to relocation?',
+];
+---
+<dialog class="ask card" data-ask data-email={profile.email} aria-labelledby="ask-title">
+  <div class="ask-head">
+    <h2 id="ask-title" class="serif">Ask my AI</h2>
+    <button type="button" class="ask-close" data-ask-close aria-label="Close">✕</button>
+  </div>
+
+  <div class="ask-log" data-ask-log aria-live="polite">
+    <div class="ask-empty" data-ask-empty>
+      <p>Ask about my projects, experience or skills. Every answer links to its source.</p>
+      <div class="ask-chips">
+        {suggestions.map((s) => (
+          <button type="button" class="ask-chip" data-ask-chip>{s}</button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <form class="ask-form" data-ask-form>
+    <input
+      data-ask-input name="q" maxlength="500" autocomplete="off" required
+      placeholder="Ask a question…" aria-label="Your question"
+    />
+    <button type="submit" class="pill" data-ask-send>Ask</button>
+  </form>
+
+  <p class="ask-note">Answers come only from this site. Questions are sent to Meta's Muse API to generate answers.</p>
+</dialog>
+
+<style is:global>
+  .ask-cite {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 18px; height: 18px; padding: 0 5px; margin: 0 2px;
+    border-radius: 999px; background: var(--surface-2); color: var(--text);
+    font-size: 11px; vertical-align: 2px; text-decoration: none;
+  }
+  .ask-cite:hover { background: var(--line-strong); }
+  .ask-sources { margin: 10px 0 0; padding-left: 20px; font-size: 12.5px; color: var(--muted); }
+  .ask-sources a { color: var(--text-2); }
+  .ask-sources a:hover { color: var(--text); }
+  .ask-flag { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+  .ask {
+    width: min(640px, calc(100% - 32px)); max-height: min(720px, 85vh);
+    padding: 0; flex-direction: column;
+    background: var(--bg); color: var(--text); border: 1px solid var(--line-strong);
+  }
+  .ask:not([open]) { display: none; }
+  .ask[open] { display: flex; }
+  .ask::backdrop { background: rgba(0, 0, 0, .55); backdrop-filter: blur(4px); }
+
+  .ask-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+  .ask-head h2 { margin: 0; font-size: 22px; }
+  .ask-close { background: none; border: 0; color: var(--muted); font-size: 16px; cursor: pointer; padding: 6px; }
+  .ask-close:hover { color: var(--text); }
+
+  .ask-log { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .ask-empty p { margin: 0 0 14px; color: var(--text-2); font-size: 14.5px; }
+  .ask-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ask-chip { background: var(--surface); border: 1px solid var(--line); color: var(--text-2); border-radius: 999px; padding: 8px 14px; font-size: 13px; cursor: pointer; }
+  .ask-chip:hover { border-color: var(--line-strong); color: var(--text); }
+
+  .ask-msg { font-size: 14.5px; line-height: 1.6; }
+  .ask-msg.user { align-self: flex-end; background: var(--surface-2); padding: 10px 14px; border-radius: 12px; max-width: 85%; }
+  .ask-msg.bot { color: var(--text-2); }
+  .ask-msg.loading::after { content: '•••'; letter-spacing: 3px; animation: ask-pulse 1s ease-in-out infinite; }
+  @keyframes ask-pulse { 50% { opacity: .3; } }
+
+  .ask-form { display: flex; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--line); }
+  .ask-form input { flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; color: var(--text); font-size: 14px; }
+  .ask-form input:focus { outline: none; border-color: var(--line-strong); }
+
+  .ask-note { margin: 0; padding: 0 20px 14px; font-size: 12px; color: var(--muted); }
+
+  @media (max-width: 640px) {
+    .ask { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; border-radius: 0; border: 0; }
+    .ask-form input { font-size: 16px; }
+  }
+</style>
