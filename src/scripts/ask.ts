@@ -3,24 +3,23 @@ const dialog = document.querySelector<HTMLDialogElement>('[data-ask]');
 if (dialog) {
   const input = dialog.querySelector<HTMLInputElement>('[data-ask-input]')!;
 
+  // ---------- open / close ----------
   const open = () => {
     if (dialog.open) return;
     dialog.showModal(); // modal: backdrop, Escape to close, page behind is inert
     input.focus();
   };
 
-  // "Ask my AI" button(s)
   document.querySelectorAll('[data-ask-open]').forEach((btn) =>
     btn.addEventListener('click', open),
   );
 
-  // ✕ button
   dialog.querySelector('[data-ask-close]')?.addEventListener('click', () => dialog.close());
 
   // ⌘K / Ctrl+K toggles
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault(); // stops the browser's own Ctrl+K (search bar)
+      e.preventDefault();
       dialog.open ? dialog.close() : open();
     }
   });
@@ -30,6 +29,7 @@ if (dialog) {
     if (e.target === dialog) dialog.close();
   });
 
+  // ---------- chat ----------
   const AI_URL = import.meta.env.PUBLIC_AI_URL as string;
   const EMAIL = dialog.dataset.email ?? '';
   const log = dialog.querySelector<HTMLElement>('[data-ask-log]')!;
@@ -37,8 +37,13 @@ if (dialog) {
   const sendBtn = dialog.querySelector<HTMLButtonElement>('[data-ask-send]')!;
 
   type Turn = { role: 'user' | 'assistant'; content: string };
+  type Citation = { id: string; title: string; url: string };
   const history: Turn[] = [];
   let busy = false;
+
+  const CITE_RE = /\[([a-z0-9-]+(?:\s*,\s*[a-z0-9-]+)*)\]/g;
+  const CITE_WITH_SPACE_RE = /\s*\[[a-z0-9-]+(?:\s*,\s*[a-z0-9-]+)*\]/g;
+  const PARTIAL_CITE_RE = /\s*\[[a-z0-9-,\s]*$/;
 
   // Adds a message bubble. textContent, never innerHTML: model output is untrusted.
   const addMsg = (role: 'user' | 'bot', text = '') => {
@@ -50,8 +55,12 @@ if (dialog) {
     return el;
   };
 
-  const CITE_RE = /\[([a-z0-9-]+(?:\s*,\s*[a-z0-9-]+)*)\]/g;
-  type Citation = { id: string; title: string; url: string };
+  const addNote = (el: HTMLElement, text: string) => {
+    const note = document.createElement('p');
+    note.className = 'ask-flag';
+    note.textContent = text;
+    el.append(note);
+  };
 
   // Rebuilds the answer: text stays text, [ids] become numbered links, sources listed below.
   function renderAnswer(el: HTMLElement, answer: string, citations: Citation[]) {
@@ -61,10 +70,10 @@ if (dialog) {
     let last = 0;
 
     for (const m of answer.matchAll(CITE_RE)) {
-        el.append(answer.slice(last, m.index).replace(/\s+$/, '')); // drop space before a chip
+      el.append(answer.slice(last, m.index).replace(/\s+$/, '')); // drop space before a chip
       for (const id of m[1].split(',').map((s) => s.trim())) {
         const c = byId.get(id);
-        if (!c) continue; // unknown id: drop it (the API flags these)
+        if (!c) continue; // unknown id: drop it
         if (!order.includes(id)) order.push(id);
         const a = document.createElement('a');
         a.className = 'ask-cite';
@@ -134,21 +143,34 @@ if (dialog) {
         for (const ev of events) {
           if (!ev.startsWith('data: ')) continue;
           const data = JSON.parse(ev.slice(6));
+
           if (data.type === 'token') {
             bot.classList.remove('loading');
             answer += data.text;
             // hide finished [ids] and a half-arrived one at the end, chips appear on 'done'
-            bot.textContent = answer.replace(CITE_RE, '').replace(/\[[a-z0-9-,\s]*$/, '');
+            bot.textContent = answer.replace(CITE_WITH_SPACE_RE, '').replace(PARTIAL_CITE_RE, '');
             log.scrollTop = log.scrollHeight;
-            } else if (data.type === 'done') {
-                renderAnswer(bot, answer, data.citations ?? []);
-                if (data.flags?.includes('truncated')) {
-                  const note = document.createElement('p');
-                  note.className = 'ask-flag';
-                  note.textContent = 'This answer was cut off. Try asking again.';
-                  bot.append(note);
-                }
+
+          } else if (data.type === 'done') {
+            renderAnswer(bot, answer, data.citations ?? []);
+            const flags: string[] = data.flags ?? [];
+
+            if (flags.includes('truncated')) {
+              addNote(bot, 'This answer was cut off. Try asking again.');
+            }
+
+            const unverified = flags
+              .filter((f) => f.startsWith('unverified: '))
+              .map((f) => f.slice('unverified: '.length));
+            if (unverified.length) {
+              addNote(
+                bot,
+                `⚠ Couldn't verify ${unverified.length === 1 ? 'this' : 'these'} against the sources: ` +
+                  unverified.map((s) => `“${s}”`).join(' '),
+              );
+            }
             log.scrollTop = log.scrollHeight;
+
           } else if (data.type === 'error') {
             throw new Error('server');
           }
